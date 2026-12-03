@@ -1,3 +1,5 @@
+[![Rage of Mages contribution snake](https://raw.githubusercontent.com/rageofmages/.github/refs/heads/output/snake-dark.svg)](https://raw.githubusercontent.com/rageofmages/.github/refs/heads/output/snake-dark.svg#gh-dark-mode-only) [![Rage of Mages contribution snake](https://raw.githubusercontent.com/rageofmages/.github/refs/heads/output/snake.svg)](https://raw.githubusercontent.com/rageofmages/.github/refs/heads/output/snake.svg#gh-light-mode-only)
+
 # Rage of Mages / Аллоды
 
 A community project preserving *Rage of Mages* and *Rage of Mages II: Necromancer*. We document the original games and help keep them playable on modern systems and in multiplayer.

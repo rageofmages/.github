@@ -1,0 +1,47 @@
+name: Contribution snake
+
+on:
+  push:
+    branches: [master]
+    paths:
+    - .github/workflows/snake.yml
+  schedule:
+  - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: contribution-snake
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: excitoon/snkorg@master
+      with:
+        organization: rageofmages
+        theme: light
+        output: ${{ runner.temp }}/snake/snake.svg
+        output_dark: ${{ runner.temp }}/snake/snake-dark.svg
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+    - name: Publish SVG
+      shell: bash
+      run: |
+        if git show-ref --verify --quiet refs/remotes/origin/output; then
+          git switch --detach origin/output
+        else
+          git switch --orphan output
+        fi
+
+        install -m 0644 "$RUNNER_TEMP/snake/snake.svg" "$RUNNER_TEMP/snake/snake-dark.svg" .
+        git add -- snake.svg snake-dark.svg
+        if git diff --cached --quiet -- snake.svg snake-dark.svg; then
+          exit 0
+        fi
+        git -c user.name='github-actions[bot]' \
+          -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+          commit -m 'update contribution snake'
+        git push origin HEAD:refs/heads/output
