@@ -20,4 +20,5 @@ A community project preserving *Rage of Mages* and *Rage of Mages II: Necromance
 | --- | --- |
 | [Project](https://github.com/rageofmages/project) | Project-wide values, guidelines, and RFCs. |
 | [Scripting](https://github.com/rageofmages/scripting) | Scripting reference and examples for both games. |
+| [Tools](https://github.com/rageofmages/tools) | Python readers for game formats and a map renderer. |
 | [Website](https://github.com/rageofmages/website) | Shared Astro site, bilingual pages, and build workflows. |
